@@ -1,0 +1,8 @@
+.venv/
+vendor/
+data/
+__pycache__/
+*.pyc
+.DS_Store
+weights/partial/
+TALKTRACK.md

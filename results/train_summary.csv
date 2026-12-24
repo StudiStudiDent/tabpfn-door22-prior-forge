@@ -1,0 +1,7 @@
+model,runs,minutes,bc_auc
+M0_official,3,9.4,0.99
+M1_control,3,31.35,0.99
+M2_periodic,3,29.6,0.99
+M3_steps,3,29.54,0.99
+M4_missing,3,89.82,0.99
+M4b_missing_noind,3,28.46,0.99

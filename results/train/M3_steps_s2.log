@@ -1,0 +1,11 @@
+time   177.2s | loss  0.6096 | breast_cancer_auc  0.9879
+time   357.4s | loss  0.4866 | breast_cancer_auc  0.9889
+time   528.2s | loss  0.6105 | breast_cancer_auc  0.9889
+time   708.7s | loss  0.5400 | breast_cancer_auc  0.9896
+time   884.3s | loss  0.3530 | breast_cancer_auc  0.9920
+time  1063.5s | loss  0.3890 | breast_cancer_auc  0.9914
+time  1250.4s | loss  0.3828 | breast_cancer_auc  0.9905
+time  1432.9s | loss  0.3557 | breast_cancer_auc  0.9905
+time  1617.5s | loss  0.4524 | breast_cancer_auc  0.9895
+time  1777.3s | loss  0.5545 | breast_cancer_auc  0.9911
+-> M3_steps s2: 1777.3 s, breast_cancer AUC 0.9911

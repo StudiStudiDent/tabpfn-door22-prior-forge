@@ -1,0 +1,10 @@
+# tested versions (Python 3.14, Apple M3 Pro); older minor versions probably work
+numpy==2.4.3
+scipy==1.17.1
+scikit-learn==1.8.0
+pandas==3.0.1
+matplotlib==3.11.2
+torch==2.12.0
+schedulefree==1.4.1
+h5py==3.16.0
+openml==0.15.2

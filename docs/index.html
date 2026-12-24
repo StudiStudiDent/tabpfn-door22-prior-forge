@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The Prior Forge: same dots, four imaginations</title>
+<style>
+  :root { --bg:#0f1220; --panel:#171b2e; --line:#2a3050; --txt:#e8eaf6; --mut:#9aa3c7; --a:#4f7cff; --b:#ff6b4a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:1280px; margin:0 auto; padding:24px 20px 60px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  .sub { color:var(--mut); margin:0 0 18px; max-width:860px; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px 14px; margin-bottom:16px; }
+  .bar label { cursor:pointer; color:var(--mut); display:inline-flex; gap:6px; align-items:center; }
+  .bar input[type=radio]:checked + span { color:var(--txt); font-weight:600; }
+  select, button { background:#20263f; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:5px 10px; font:inherit; cursor:pointer; }
+  button:hover, select:hover { border-color:#4a5388; }
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  @media (max-width:1000px) { .grid { grid-template-columns:repeat(2,1fr); } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px; }
+  .card h3 { margin:2px 0 0; font-size:15px; }
+  .card p { margin:2px 0 8px; color:var(--mut); font-size:12.5px; min-height:36px; }
+  canvas { width:100%; aspect-ratio:1; display:block; border-radius:8px; background:#10142a; cursor:crosshair; }
+  .ms { color:var(--mut); font-size:11.5px; margin-top:4px; }
+  .about { margin-top:22px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+  .about div { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 16px; color:var(--mut); }
+  .about b { color:var(--txt); }
+  a { color:#8fa8ff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>The Prior Forge</h1>
+  <p class="sub">Four tiny TabPFNs (nanoTabPFN, 0.35M parameters each) that differ in exactly one ingredient of the synthetic data they were pre-trained on.
+     Draw dots: all four models see the same dots, nobody is retrained, and each one imagines a different boundary.</p>
+
+  <div class="bar">
+    <span>Click to:</span>
+    <label><input type="radio" name="mode" value="A" checked><span><i class="dot" style="background:var(--a)"></i> add class A</span></label>
+    <label><input type="radio" name="mode" value="B"><span><i class="dot" style="background:var(--b)"></i> add class B</span></label>
+    <label><input type="radio" name="mode" value="erase"><span>erase</span></label>
+    <label><input type="radio" name="mode" value="hidex"><span>hide x of a dot</span></label>
+    <label><input type="radio" name="mode" value="hidey"><span>hide y of a dot</span></label>
+    <select id="preset"><option value="">presets…</option></select>
+    <button id="clear">clear</button>
+    <label><input type="checkbox" id="attn" checked><span>hover = show what the model looks at</span></label>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="about">
+    <div><b>What you see.</b> Background colour = the model's probability for class B at that spot. It is computed in your browser by a hand-written forward pass of the real network, parity-tested against PyTorch. The dots are the only "training data": it is in-context learning.</div>
+    <div><b>Hover.</b> The rings around dots show how much the model attends to each dot when it answers for the spot under your cursor (last layer, target column, averaged over heads).</div>
+    <div><b>Hide x / hide y.</b> A dashed line marks a dot whose coordinate is unknown. Three models only ever saw complete tables and fill the hole with the column mean. M4 saw missing cells in its prior and gets an extra "was missing" column.</div>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

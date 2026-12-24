@@ -1,0 +1,11 @@
+time   171.4s | loss  0.6421 | breast_cancer_auc  0.9543
+time   363.9s | loss  0.5606 | breast_cancer_auc  0.9584
+time   538.1s | loss  0.5545 | breast_cancer_auc  0.9847
+time   703.6s | loss  0.3829 | breast_cancer_auc  0.9868
+time   870.9s | loss  0.5390 | breast_cancer_auc  0.9888
+time  1035.3s | loss  0.5976 | breast_cancer_auc  0.9885
+time  1198.7s | loss  0.5119 | breast_cancer_auc  0.9883
+time  1378.1s | loss  0.5071 | breast_cancer_auc  0.9873
+time  1544.9s | loss  0.2946 | breast_cancer_auc  0.9881
+time  1694.5s | loss  0.3826 | breast_cancer_auc  0.9892
+-> M4b_missing_noind s1: 1694.5 s, breast_cancer AUC 0.9892

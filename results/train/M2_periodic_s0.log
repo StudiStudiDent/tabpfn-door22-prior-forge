@@ -1,0 +1,11 @@
+time   173.5s | loss  0.5915 | breast_cancer_auc  0.9873
+time   349.9s | loss  0.4860 | breast_cancer_auc  0.9892
+time   518.6s | loss  0.4750 | breast_cancer_auc  0.9879
+time   698.4s | loss  0.6043 | breast_cancer_auc  0.9882
+time   870.6s | loss  0.5209 | breast_cancer_auc  0.9889
+time  1048.2s | loss  0.3647 | breast_cancer_auc  0.9898
+time  1224.2s | loss  0.4162 | breast_cancer_auc  0.9897
+time  1391.5s | loss  0.5345 | breast_cancer_auc  0.9905
+time  1574.1s | loss  0.3594 | breast_cancer_auc  0.9906
+time  1767.8s | loss  0.3579 | breast_cancer_auc  0.9907
+-> M2_periodic s0: 1767.8 s, breast_cancer AUC 0.9907
